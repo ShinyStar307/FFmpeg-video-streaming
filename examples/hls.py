@@ -1,9 +1,12 @@
-from pprint import pprint
-
 import ffmpeg_streaming
 
-ffprobe = ffmpeg_streaming.ffprobe('c:\\test\\test.mp4')
-video = ffprobe.video()
+(
+    ffmpeg_streaming
+        .hls('/var/www/media/videos/test.mp4', hls_time=10, hls_allow_cache=1)
+        .format('libx264')
+        .auto_rep()
+        .package('/var/www/media/videos/hls/test.m3u8')
+)
 
-pprint(video)
+
 
